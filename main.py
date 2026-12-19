@@ -1,6 +1,3 @@
 import os
 import re
-for row in os.listdir('/input'):
-    rows = open('/output/'+row[:-2] +'out', 'w')
-    for row in open('/input/'+row):
-        for number, line, row in re.findall(r"(\d*)(\D)(\2*)", row[2:]): rows.write(str(len(row) + 1) + line if row else int(number or 1) * line)
+open('/output/'+ os.listdir('/input')[0][: -2]+'out','a').writelines((row and str(len(row) + 1)) + d* int(number or 1) for number, d, row in re.findall(r". |(\d*)(\D)(\2*)", open('/input/'+ os.listdir('/input')[0]).read()))
